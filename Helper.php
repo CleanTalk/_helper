@@ -929,7 +929,7 @@ class Helper
                 $val = self::toUTF8($val, $data_codepage);
             }
             unset($val);
-        //String
+            //String
         } else {
             if ( !preg_match('//u', (string) $obj) ) {
                 if ( function_exists('mb_detect_encoding') ) {
@@ -968,7 +968,7 @@ class Helper
                 $val = self::fromUTF8($val, $data_codepage);
             }
             unset($val);
-        //String
+            //String
         } else {
             if ($data_codepage !== null && preg_match('//u', (string) $obj)) {
                 if ( function_exists('mb_convert_encoding') ) {
@@ -1057,8 +1057,7 @@ class Helper
         $buffer = explode("\n", $buffer);
         $buffer = self::bufferTrimAndClearFromEmptyLines($buffer);
         foreach ( $buffer as &$line ) {
-            // phpcs:ignore PHPCompatibility.ParameterValues.RemovedProprietaryCSVEscaping.ChangedBehaviour
-            $line = str_getcsv($line, ',', '\'', "");
+            $line = str_getcsv($line, ',', '\'', "\\"); // DO NOT CHANGE ESCAPE PARAM
         }
 
         return $buffer;
@@ -1109,9 +1108,8 @@ class Helper
     public static function bufferCsvPopLineToArray(&$csv, $map = array())
     {
         $line = trim(static::bufferCsvPopLine($csv), " \n\r\t\v\x00");
-        // phpcs:ignore PHPCompatibility.ParameterValues.RemovedProprietaryCSVEscaping.ChangedBehaviour
         $line = strpos($line, '\'') === 0
-            ? str_getcsv($line, ',', '\'', '')
+            ? str_getcsv($line, ',', '\'', '\\') // DO NOT CHANGE ESCAPE PARAM
             : explode(',', $line);
         if ( $map ) {
             $line = array_combine($map, $line);
