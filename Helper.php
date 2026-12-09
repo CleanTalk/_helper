@@ -1050,12 +1050,14 @@ class Helper
      *
      * @return array
      * @psalm-suppress PossiblyUnusedMethod
+     * @psalm-suppress PHPCompatibility.ParameterValues.RemovedProprietaryCSVEscaping.ChangedBehaviour
      */
     public static function bufferParseCsv($buffer)
     {
         $buffer = explode("\n", $buffer);
         $buffer = self::bufferTrimAndClearFromEmptyLines($buffer);
         foreach ( $buffer as &$line ) {
+            // phpcs:ignore PHPCompatibility.ParameterValues.RemovedProprietaryCSVEscaping.ChangedBehaviour
             $line = str_getcsv($line, ',', '\'', "");
         }
 
@@ -1102,10 +1104,12 @@ class Helper
      *
      * @return array|false
      * @psalm-suppress PossiblyUnusedMethod
+     * @psalm-suppress PHPCompatibility.ParameterValues.RemovedProprietaryCSVEscaping.ChangedBehaviour
      */
     public static function bufferCsvPopLineToArray(&$csv, $map = array())
     {
         $line = trim(static::bufferCsvPopLine($csv), " \n\r\t\v\x00");
+        // phpcs:ignore PHPCompatibility.ParameterValues.RemovedProprietaryCSVEscaping.ChangedBehaviour
         $line = strpos($line, '\'') === 0
             ? str_getcsv($line, ',', '\'', '')
             : explode(',', $line);
